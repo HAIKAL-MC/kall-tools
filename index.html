@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f4ed">
+<title>KALL TOOLS — One Website, All Your Tools</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--paper:#f7f4ed;--ink:#171717;--red:#e63932;--blue:#244bdb;--yellow:#ffd84d;--line:3px solid var(--ink);--shadow:6px 6px 0 var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;background-image:radial-gradient(#17171718 .8px,transparent .8px);background-size:9px 9px}
+button,input{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:#f7f4edee;backdrop-filter:blur(10px);border-bottom:var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:1000;font-size:23px;letter-spacing:-1.5px}.brand span{color:var(--red)}.links{display:flex;gap:22px;font-weight:800;font-size:13px}.links a:hover{color:var(--red)}.nav-actions{display:flex;gap:9px}
+.btn{border:var(--line);background:white;padding:11px 16px;font-weight:900;box-shadow:3px 3px 0 var(--ink);transition:.15s;display:inline-block}.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.btn.red{background:var(--red);color:white}.btn.dark{background:var(--ink);color:white}
+.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}.eyebrow{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:7px 11px;font-size:12px;font-weight:1000;transform:rotate(-2deg)}h1{font-size:clamp(48px,8vw,88px);line-height:.9;letter-spacing:-5px;margin:22px 0 18px;font-weight:1000}h1 em{font-style:normal;color:var(--red);text-shadow:3px 3px var(--ink)}.hero p{font-size:18px;line-height:1.6;max-width:560px}.hero-art{border:var(--line);background:var(--yellow);box-shadow:var(--shadow);padding:22px;min-height:310px;position:relative;display:grid;place-items:center;overflow:hidden}.burst{font-size:100px;font-weight:1000;line-height:1;transform:rotate(-9deg);text-align:center;text-shadow:4px 4px white,-3px -3px white,3px -3px white,-3px 3px white}.sticker{position:absolute;background:var(--red);color:white;border:var(--line);padding:10px 13px;font-weight:1000;right:12px;bottom:18px;transform:rotate(7deg)}
+.section{padding:55px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}h2{font-size:clamp(30px,5vw,46px);letter-spacing:-2px;margin:0;font-weight:1000}.sub{font-size:15px;line-height:1.5;max-width:510px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{border:var(--line);background:white;box-shadow:var(--shadow);padding:21px;min-height:185px;position:relative}.tile:nth-child(3n+2){background:#e8edff}.tile:nth-child(3n){background:#ffe8e3}.tile .ico{font-size:33px}.tile h3{font-size:20px;margin:13px 0 7px}.tile p{font-size:14px;line-height:1.5;margin:0;color:#454545}.tag{position:absolute;top:13px;right:13px;background:var(--yellow);border:2px solid var(--ink);padding:4px 7px;font-size:10px;font-weight:1000}
+.band{background:var(--ink);color:white;padding:40px 0;margin:25px 0}.band-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.band h2{max-width:650px}.band p{color:#ddd}
+footer{border-top:var(--line);padding:25px 0;font-size:13px;font-weight:700}
+.hidden{display:none!important}.panel{max-width:520px;margin:48px auto;padding:25px;background:white;border:var(--line);box-shadow:var(--shadow)}.panel h2{margin-bottom:8px}.field{display:block;margin:15px 0}.field span{display:block;font-weight:900;font-size:13px;margin-bottom:7px}.field input{width:100%;padding:13px;border:2px solid var(--ink);background:#fff}.hint{font-size:13px;line-height:1.5;color:#555}.msg{margin:12px 0;padding:11px;border:2px solid var(--ink);background:#fff4c7;font-size:13px;line-height:1.5}.dash-top{padding:40px 0 20px}.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.dash-card{background:white;border:var(--line);padding:18px;box-shadow:4px 4px 0 var(--ink)}.dash-card h3{margin:9px 0}.dash-card p{font-size:13px;line-height:1.5;color:#555}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media(max-width:760px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:220px}.grid,.dash-grid{grid-template-columns:1fr 1fr}.band-inner{display:block}.nav{height:64px}.brand{font-size:20px}.nav-actions .btn{padding:9px 10px;font-size:12px}}
+@media(max-width:480px){.grid,.dash-grid{grid-template-columns:1fr}.hero p{font-size:16px}h1{letter-spacing:-3px}.section-head{display:block}.nav-actions .btn:first-child{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#" onclick="showPage('home')">KALL<span>.</span>TOOLS</a>
+<nav class="links"><a href="#fitur" onclick="showPage('home')">Fitur</a><a href="#tentang" onclick="showPage('home')">Tentang</a></nav>
+<div class="nav-actions" id="navGuest"><button class="btn" onclick="showPage('login')">Masuk</button><button class="btn red" onclick="showPage('signup')">Daftar</button></div>
+<div class="nav-actions hidden" id="navUser"><button class="btn dark" onclick="showPage('dashboard')">Dashboard</button><button class="btn" onclick="logout()">Keluar</button></div>
+</div></header>
+
+<main id="homePage">
+<div class="wrap hero">
+<div><span class="eyebrow">ALL-IN-ONE DIGITAL TOOLBOX</span><h1>ONE WEBSITE.<br><em>ALL YOUR</em><br>TOOLS.</h1><p>Satu tempat untuk menemukan berbagai alat digital, belajar dengan AI, dan terhubung dengan komunitas.</p><button class="btn red" onclick="showPage('signup')">MULAI SEKARANG ↗</button> <button class="btn" onclick="document.querySelector('#fitur').scrollIntoView()">JELAJAHI FITUR</button></div>
+<div class="hero-art"><div class="burst">KALL<br>TOOLS!</div><div class="sticker">YOUR DIGITAL HUB</div></div>
+</div>
+<section class="wrap section" id="fitur"><div class="section-head"><div><span class="eyebrow">WHAT'S INSIDE?</span><h2>TOOLS DALAM SATU TEMPAT.</h2></div><p class="sub">Dirancang agar berbagai kebutuhan digital lebih mudah diakses dari satu website.</p></div>
+<div class="grid">
+<article class="tile"><span class="tag">TOOLS</span><div class="ico">⬇️</div><h3>Video Downloader</h3><p>Area untuk fitur unduh video dari sumber yang didukung dan sesuai ketentuan platform.</p></article>
+<article class="tile"><span class="tag">AI</span><div class="ico">🎬</div><h3>AI Video Editor</h3><p>Ruang kerja untuk membantu proses ide, naskah, dan penyuntingan video.</p></article>
+<article class="tile"><span class="tag">AI</span><div class="ico">🧠</div><h3>AI Tutor</h3><p>Teman belajar untuk memahami materi dan berlatih berbagai pelajaran.</p></article>
+<article class="tile"><span class="tag">COMMUNITY</span><div class="ico">💬</div><h3>Community Chat</h3><p>Tempat diskusi dan berbagi informasi dengan anggota komunitas.</p></article>
+<article class="tile"><span class="tag">COMMUNITY</span><div class="ico">🎙️</div><h3>Voice Room</h3><p>Ruang suara untuk ngobrol bersama. Integrasi layanan suara perlu disiapkan.</p></article>
+<article class="tile"><span class="tag">ACCOUNT</span><div class="ico">👤</div><h3>Profil & Aktivitas</h3><p>Kelola akun dan lihat aktivitas pengguna setelah masuk.</p></article>
+</div></section>
+<section class="band" id="tentang"><div class="wrap band-inner"><div><h2>IDE BESAR. SATU TEMPAT.</h2><p>KALL TOOLS — Satu Situs Web, Semua Peralatan Anda.</p></div><button class="btn red" onclick="showPage('signup')">BUAT AKUN ↗</button></div></section>
+</main>
+
+<section id="authPage" class="hidden wrap">
+<div class="panel">
+<button class="btn" onclick="showPage('home')">← Kembali</button>
+<h2 id="authTitle">Masuk ke KALL TOOLS</h2><p class="hint" id="authDesc">Masuk menggunakan akun yang sudah terdaftar.</p>
+<div id="authMsg" class="msg hidden"></div>
+<form id="authForm">
+<label class="field" id="nameField"><span>Username</span><input id="username" autocomplete="username" placeholder="Nama pengguna"></label>
+<label class="field"><span>Email</span><input id="email" type="email" required autocomplete="email" placeholder="nama@email.com"></label>
+<label class="field"><span>Kata sandi</span><input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Minimal 8 karakter"></label>
+<label class="field" id="confirmField"><span>Konfirmasi kata sandi</span><input id="confirm" type="password" minlength="8" placeholder="Ulangi kata sandi"></label>
+<button class="btn red" id="submitBtn" type="submit">DAFTAR</button>
+</form>
+<p class="hint" id="authSwitch">Sudah punya akun? <a href="#" onclick="showPage('login');return false"><b>Masuk</b></a></p>
+<p class="hint"><a href="#" onclick="resetPassword();return false">Lupa kata sandi?</a></p>
+</div>
+</section>
+
+<section id="dashboardPage" class="hidden wrap">
+<div class="dash-top"><div class="topline"><div><span class="eyebrow">MEMBER AREA</span><h2>Dashboard</h2><p class="hint" id="welcome">Selamat datang!</p></div><button class="btn" onclick="logout()">Keluar</button></div></div>
+<div class="dash-grid">
+<div class="dash-card"><div class="ico">⬇️</div><h3>Video Downloader</h3><p>Fitur akan tersedia setelah layanan downloader dihubungkan.</p></div>
+<div class="dash-card"><div class="ico">🎬</div><h3>AI Video Editor</h3><p>Integrasi AI video belum dipasang.</p></div>
+<div class="dash-card"><div class="ico">🧠</div><h3>AI Tutor</h3><p>Integrasi AI tutor belum dipasang.</p></div>
+<div class="dash-card"><div class="ico">💬</div><h3>Community Chat</h3><p>Fitur chat realtime memerlukan tabel dan kebijakan database.</p></div>
+<div class="dash-card"><div class="ico">🎙️</div><h3>Voice Room</h3><p>Voice room memerlukan layanan komunikasi realtime.</p></div>
+<div class="dash-card"><div class="ico">🕘</div><h3>Riwayat Aktivitas</h3><p>Riwayat akan aktif setelah tabel aktivitas dihubungkan.</p></div>
+</div>
+</section>
+
+<footer><div class="wrap">© 2026 KALL TOOLS. Built for curious minds.</div></footer>
+<script>
+const SUPABASE_URL = "https://ecwaxqwdearocjsuhzwr.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_nZXcVnDtdor0noS3QOUSkA_u97vFI08";
+let sb = null, mode = "signup";
+try {
+  if (window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("sb_publishable_")) {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+} catch(e) { console.error(e); }
+
+function showPage(page){
+  document.getElementById("homePage").classList.toggle("hidden",page!=="home");
+  document.getElementById("authPage").classList.toggle("hidden",!["login","signup"].includes(page));
+  document.getElementById("dashboardPage").classList.toggle("hidden",page!=="dashboard");
+  if(page==="login"||page==="signup") setMode(page);
+  window.scrollTo(0,0);
+}
+function setMode(next){
+  mode=next;
+  const signup=mode==="signup";
+  document.getElementById("authTitle").textContent=signup?"Buat akun KALL TOOLS":"Masuk ke KALL TOOLS";
+  document.getElementById("authDesc").textContent=signup?"Daftar menggunakan email aktif. Konfirmasi dikirim melalui tautan email.":"Masuk menggunakan akun yang sudah terdaftar.";
+  document.getElementById("nameField").classList.toggle("hidden",!signup);
+  document.getElementById("confirmField").classList.toggle("hidden",!signup);
+  document.getElementById("authSwitch").innerHTML=signup?'Sudah punya akun? <a href="#" onclick="showPage(\\'login\\');return false"><b>Masuk</b></a>':'Belum punya akun? <a href="#" onclick="showPage(\\'signup\\');return false"><b>Daftar</b></a>';
+  document.getElementById("submitBtn").textContent=signup?"DAFTAR":"MASUK";
+  document.getElementById("password").autocomplete=signup?"new-password":"current-password";
+  message("");
+}
+function message(text){const el=document.getElementById("authMsg");el.textContent=text;el.classList.toggle("hidden",!text)}
+document.getElementById("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!sb){message("Supabase belum dapat dihubungkan. Periksa koneksi internet dan konfigurasi.");return}
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const btn=document.getElementById("submitBtn");btn.disabled=true;btn.textContent="MEMPROSES...";
+ try{
+  if(mode==="signup"){
+   const username=document.getElementById("username").value.trim();
+   if(!username) throw new Error("Username wajib diisi.");
+   if(password!==document.getElementById("confirm").value) throw new Error("Konfirmasi kata sandi tidak cocok.");
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{username},emailRedirectTo:location.origin+location.pathname}});
+   if(error) throw error;
+   message(data.session?"Akun berhasil dibuat.":"Pendaftaran diterima. Buka email untuk mengonfirmasi akun, lalu kembali dan masuk.");
+  }else{
+   const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;
+   await refreshSession();
+  }
+ }catch(err){message(err.message||"Terjadi kesalahan. Coba lagi.");}
+ finally{btn.disabled=false;btn.textContent=mode==="signup"?"DAFTAR":"MASUK"}
+});
+async function resetPassword(){
+ if(!sb){message("Supabase belum terhubung.");return}
+ const email=document.getElementById("email").value.trim();
+ if(!email){message("Isi email terlebih dahulu, lalu tekan Lupa kata sandi.");return}
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ message(error?error.message:"Jika email terdaftar, tautan pemulihan akan dikirim ke email tersebut.");
+}
+async function refreshSession(){
+ if(!sb)return;
+ const {data}=await sb.auth.getSession();
+ const user=data.session?.user;
+ document.getElementById("navGuest").classList.toggle("hidden",!!user);
+ document.getElementById("navUser").classList.toggle("hidden",!user);
+ if(user){
+  document.getElementById("welcome").textContent="Selamat datang, "+(user.user_metadata?.username||user.email)+"!";
+  showPage("dashboard");
+ }else showPage("home");
+}
+async function logout(){if(sb)await sb.auth.signOut();refreshSession()}
+if(sb){sb.auth.onAuthStateChange(()=>refreshSession());refreshSession()}
+</script>
+</body></html>
