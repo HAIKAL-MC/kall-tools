@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KALL TOOLS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@500;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#111;--red:#e4202c;--card:#fff;--muted:#555;--dot:rgba(0,0,0,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15151a;--ink:#f5f5f5;--card:#1f1f26;--muted:#b5b5bd;--dot:rgba(255,255,255,.07)}}
+:root[data-theme="dark"]{--bg:#15151a;--ink:#f5f5f5;--card:#1f1f26;--muted:#b5b5bd;--dot:rgba(255,255,255,.07)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;background-image:radial-gradient(var(--dot) 1.4px,transparent 1.6px);background-size:10px 10px;padding-bottom:72px}
+h1,h2,h3,.logo,.btn{font-family:Bangers,Impact,sans-serif;letter-spacing:.04em;font-weight:400;margin:0}
+nav.top{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--card);border-bottom:4px solid var(--ink);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-wrap:wrap}
+.logo{font-size:28px;color:var(--red);-webkit-text-stroke:1px var(--ink);margin-right:auto}
+nav.top a{color:var(--ink);text-decoration:none;font-weight:700;padding:6px 10px}
+nav.top a:hover{background:var(--red);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:20px 16px}
+.view{display:none}.view.on{display:block}
+.hero{border:4px solid var(--ink);background:var(--card);box-shadow:8px 8px 0 var(--ink);padding:28px 20px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 85% 50%,var(--dot) 0 4deg,transparent 4deg 10deg);pointer-events:none}
+.hero>*{position:relative}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.02}
+h1 em{font-style:normal;color:var(--red)}
+.tag{font-family:Bangers,Impact,sans-serif;font-size:22px;color:var(--red);margin:10px 0}
+.bubble{display:inline-block;background:#fff;color:#111;border:3px solid #111;border-radius:22px;padding:8px 16px;font-weight:700;position:relative;margin:8px 0 16px;transform:rotate(-1.5deg)}
+.bubble::after{content:"";position:absolute;left:28px;bottom:-14px;border:8px solid transparent;border-top:12px solid #111}
+.btn{display:inline-block;font-size:20px;padding:10px 20px;border:3px solid var(--ink);background:var(--red);color:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-decoration:none;margin:4px 6px 4px 0;transition:transform .08s,box-shadow .08s}
+.btn.alt{background:var(--card);color:var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn:disabled{background:#999;color:#eee;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 var(--ink)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+h2{font-size:34px;margin:36px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{border:3px solid var(--ink);background:var(--card);box-shadow:5px 5px 0 var(--ink);padding:16px}
+.card h3{font-size:24px}
+.card p{color:var(--muted);margin:6px 0 10px}
+.ico{font-size:30px}
+.st{display:inline-block;font-size:12px;font-weight:700;border:2px solid var(--ink);padding:1px 8px;background:#ffe14d;color:#111}
+form.box{max-width:440px;margin:0 auto}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input{width:100%;padding:10px;border:3px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit}
+.row{display:flex;gap:6px}.row input{flex:1}
+.msg{min-height:22px;margin:10px 0;font-weight:700}
+.err{color:var(--red)}.ok{color:#1a8a3a}
+footer{border-top:4px solid var(--ink);background:var(--card);padding:20px 16px;text-align:center;color:var(--muted)}
+footer a{color:var(--ink);margin:0 8px}
+nav.bot{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:4px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav.bot a{flex:1;text-align:center;padding:8px 2px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:700}
+nav.bot a span{display:block;font-size:20px}
+@media(max-width:640px){nav.bot{display:flex}nav.top a.hm{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tbl{border-collapse:collapse;width:100%}.tbl th,.tbl td{border:2px solid var(--ink);padding:6px;text-align:left;font-size:14px}.btn.sm{font-size:14px;padding:3px 8px;box-shadow:2px 2px 0 var(--ink)}
+</style>
+</head>
+<body>
+<nav class="top">
+<span class="logo">KALL TOOLS</span>
+<a class="hm" href="#home">Home</a><a class="hm" href="#fitur">Fitur</a><a class="hm" href="#tentang">Tentang Kami</a>
+<span id="navAuth"></span>
+</nav>
+<main>
+<section id="home" class="view">
+<div id="ann" class="card" hidden style="margin-bottom:16px"></div>
+<div class="hero">
+<h1>HALO, SELAMAT DATANG DI <em>KALL TOOLS!</em></h1>
+<div class="tag">ONE WEBSITE, ALL YOUR TOOLS.</div>
+<div class="bubble">SEMUA TOOLS DALAM SATU TEMPAT!</div>
+<p style="max-width:56ch">KALL TOOLS adalah platform multifungsi yang menyediakan berbagai tools digital, kecerdasan buatan, dan fitur komunitas dalam satu website.</p>
+<a class="btn" href="#register">MULAI SEKARANG</a><a class="btn alt" href="#fitur">JELAJAHI FITUR</a>
+</div>
+<h2>FITUR UNGGULAN</h2>
+<div class="grid" id="feat1"></div>
+<h2 id="tentangH">TENTANG KALL TOOLS</h2>
+<div class="card"><p style="color:inherit;margin:0">KALL TOOLS dibuat untuk mempermudah aktivitas digital dengan menghadirkan berbagai layanan dan tools dalam satu platform.</p></div>
+</section>
+
+<section id="fitur" class="view">
+<h2 style="margin-top:0">SEMUA FITUR</h2>
+<p>Setiap fitur butuh layanan backend. Status di bawah menunjukkan keadaan yang sebenarnya.</p>
+<div class="grid" id="feat2"></div>
+</section>
+
+<section id="tentang" class="view">
+<h2 style="margin-top:0">TENTANG KALL TOOLS</h2>
+<div class="card"><p style="color:inherit;margin:0">KALL TOOLS dibuat untuk mempermudah aktivitas digital dengan menghadirkan berbagai layanan dan tools dalam satu platform.</p></div>
+</section>
+
+<section id="login" class="view">
+<form class="box card" id="fLogin" novalidate>
+<h2 style="margin:0 0 8px">LOGIN</h2>
+<label for="lu">Email</label><input id="lu" type="email" autocomplete="email">
+<label for="lp">Password</label>
+<div class="row"><input id="lp" type="password" autocomplete="current-password"><button type="button" class="btn alt tg" data-t="lp" aria-label="Lihat password">👁</button></div>
+<div class="msg" id="lm" role="status"></div>
+<button class="btn" type="submit">LOGIN</button><button class="btn alt" type="button" id="gl">LOGIN DENGAN GOOGLE</button>
+<p><a href="#home" id="fp">Lupa password?</a> · Belum punya akun? <a href="#register">Daftar</a></p>
+</form>
+</section>
+
+<section id="register" class="view">
+<form class="box card" id="fReg" novalidate>
+<h2 style="margin:0 0 8px">DAFTAR</h2>
+<label for="ru">Username</label><input id="ru" autocomplete="username">
+<label for="re">Gmail / Email</label><input id="re" type="email" autocomplete="email">
+<label for="rp">Password (min. 6 karakter)</label>
+<div class="row"><input id="rp" type="password" autocomplete="new-password"><button type="button" class="btn alt tg" data-t="rp" aria-label="Lihat password">👁</button></div>
+<label for="rc">Konfirmasi Password</label>
+<div class="row"><input id="rc" type="password" autocomplete="new-password"><button type="button" class="btn alt tg" data-t="rc" aria-label="Lihat konfirmasi">👁</button></div>
+<div class="msg" id="rm" role="status"></div>
+<button class="btn alt" type="button" id="vb">VERIFIKASI EMAIL</button><button class="btn alt" type="button" id="rs" hidden>KIRIM ULANG EMAIL</button>
+<button class="btn" type="submit" id="rb" disabled>DAFTAR</button>
+<button class="btn alt" type="button" id="gr">DAFTAR DENGAN GOOGLE</button>
+</form>
+</section>
+
+<section id="reset" class="view">
+<form class="box card" id="fReset" novalidate><h2 style="margin:0 0 8px">PASSWORD BARU</h2>
+<label for="np">Password baru (min. 8 karakter)</label><input id="np" type="password" autocomplete="new-password">
+<div class="msg" id="sm" role="status"></div><button class="btn" type="submit">SIMPAN PASSWORD</button></form>
+</section>
+<section id="dashboard" class="view">
+<h2 style="margin-top:0" id="dName"></h2>
+<p>Selamat datang kembali di KALL TOOLS. Gunakan berbagai tools digital dan fitur AI yang tersedia.</p>
+<div class="grid" id="dFeat"></div>
+<h2>PROFIL DAN PENGATURAN</h2>
+<div class="card"><p style="color:inherit;margin:0">Email: <b id="dMail"></b><br>Bergabung: <b id="dJoin"></b></p>
+<label for="pw">Ubah password</label><input id="pw" type="password" autocomplete="new-password" placeholder="min. 8 karakter">
+<div class="msg" id="dm" role="status"></div>
+<button class="btn" id="pwb">SIMPAN PASSWORD</button><button class="btn alt" id="thm">GANTI TEMA</button><button class="btn alt" id="lo">LOGOUT</button></div>
+<h2>RIWAYAT AKTIVITAS</h2><div class="card" id="hist"></div>
+</section>
+<section id="chat" class="view">
+<h2 style="margin-top:0">COMMUNITY CHAT</h2>
+<div id="cList">
+<form class="card" id="cNew" novalidate><label for="cn">Buat komunitas baru</label><div class="row"><input id="cn" maxlength="50" placeholder="Nama komunitas"><select id="ck" style="border:3px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit"></select></div>
+<div class="msg" id="cn2" role="status"></div><button class="btn" type="submit">BUAT</button></form>
+<h2>KOMUNITAS</h2><div class="grid" id="cGrid">Memuat…</div>
+</div>
+<div id="cRoom" hidden><button class="btn alt" id="cBack" type="button">← KEMBALI</button><h2 id="cTitle"></h2>
+<div class="card" id="msgs" style="height:50vh;overflow-y:auto"></div>
+<form class="row" id="cSend" style="margin-top:10px"><input id="mi" maxlength="1000" placeholder="Tulis pesan…" autocomplete="off"><button class="btn" type="submit">KIRIM</button></form>
+<div class="msg" id="cm" role="status"></div></div>
+</section>
+<section id="owner" class="view">
+<h2 style="margin-top:0">KALL TOOLS DEVELOPER <span class="st">OWNER</span></h2>
+<p><b>SELAMAT DATANG OWNER KALL TOOLS!</b></p>
+<div class="tabs" id="tabs"></div><div id="oBody"></div>
+</section>
+<section id="notfound" class="view">
+<div class="hero"><h1>404 <em>HALAMAN TIDAK ADA</em></h1><p>Halaman yang kamu cari tidak ditemukan.</p><a class="btn" href="#home">KEMBALI KE HOME</a></div>
+</section>
+</main>
+<footer>
+<div class="logo" style="display:inline-block">KALL TOOLS</div>
+<div class="tag" style="font-size:18px">ONE WEBSITE, ALL YOUR TOOLS.</div>
+<div><a href="#tentang">Tentang Kami</a><a href="#home">Pusat Bantuan</a><a href="#home">Kebijakan Privasi</a><a href="#home">Syarat dan Ketentuan</a></div>
+<div>© KALL TOOLS</div>
+</footer>
+<nav class="bot">
+<a href="#home"><span>🏠</span>Home</a><a href="#fitur"><span>⬇️</span>Download</a><a href="#fitur"><span>🎬</span>AI Editor</a><a href="#chat"><span>💬</span>Community</a><a href="#login"><span>👤</span>Account</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js"></script>
+<script>
+var SB_URL="https://ecwaxqwdearocjsuhzwr.supabase.co";
+var SB_KEY="sb_publishable_nZXcVnDtdor0noS3QOUSkA_u97vFI08"; // kunci publishable: aman di frontend
+var hashAtLoad=location.hash;
+var isRecovery=/type=recovery/.test(hashAtLoad),isErr=/error_code|error=/.test(hashAtLoad),isSignup=/type=signup/.test(hashAtLoad),isOAuth=/access_token/.test(hashAtLoad)&&!isRecovery&&!isSignup;
+var sb=null,me=null,curTab="ov";
+try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"implicit",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}})}catch(e){}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function say(id,t,c){var e=$(id);e.textContent=t;e.className="msg "+(c||"")}
+function errMsg(e){var m=(e&&e.message)||String(e);
+if(/Invalid login/i.test(m))return "Email atau password salah.";
+if(/not confirmed/i.test(m))return "Email belum diverifikasi. Cek Gmail kamu.";
+if(/rate limit|too many|after \d+ seconds/i.test(m))return "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.";
+if(/provider is not enabled|Unsupported provider/i.test(m))return "Login Google belum diaktifkan di Supabase.";
+if(/Failed to fetch|NetworkError|Load failed/i.test(m))return "Tidak bisa terhubung ke Supabase. Buka website dari hosting sendiri, bukan dari pratinjau Claude.";
+if(/forbidden/i.test(m))return "Akses ditolak.";
+return m}
+var F=[["⬇️","Video Downloader","Unduh video dari tautan yang didukung.","Butuh layanan server"],["🎬","AI Video Editor","Edit video dengan bantuan AI.","Butuh layanan server"],["🎓","AI Tutor","Belajar bertahap sesuai jenjang.","Butuh API AI"],["💬","Community Chat","Obrolan komunitas realtime.","Aktif","#chat"],["🎙️","Voice Room","Bicara langsung lewat WebRTC.","Belum dibangun"]];
+function cards(id,n){$(id).innerHTML=F.slice(0,n).map(function(f){return '<div class="card"><div class="ico">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p><span class="st">'+f[3]+'</span>'+(f[4]?'<p><a class="btn sm" href="'+f[4]+'">BUKA</a></p>':'')+'</div>'}).join("")}
+cards("feat1",4);cards("feat2",5);cards("dFeat",5);
+
+async function loadMe(){
+var r=await sb.auth.getUser();
+if(r.error||!r.data.user){me=null;return}
+var u=r.data.user;
+var p=await sb.from("profiles").select("username,status,must_change_password").eq("id",u.id).maybeSingle();
+var ro=await sb.from("user_roles").select("role").eq("user_id",u.id).maybeSingle();
+me={u:u,name:p.data?p.data.username:"",status:p.data?p.data.status:"active",must:!!(p.data&&p.data.must_change_password),role:ro.data?ro.data.role:"user"};
+if(me.status==="disabled"){await sb.auth.signOut();me=null;throw new Error("Akun dinonaktifkan. Hubungi pengelola.")}}
+function log(a,d){if(me)sb.from("activity_logs").insert({actor_id:me.u.id,action:a,detail:d||{}}).then(function(){})}
+function go(){location.hash=me.role==="owner"?"#owner":"#dashboard"}
+
+var PUB=["home","fitur","tentang","login","register","reset"];
+function route(){
+var h=(location.hash||"#home").slice(1);
+if((h==="dashboard"||h==="owner"||h==="chat")&&!me)h="login";
+else if(h==="owner"&&me.role!=="owner")h="dashboard";
+if(me&&me.must&&h!=="reset"){h="reset"}
+if(h==="reset"&&!me)h="login";
+if((h==="login"||h==="register")&&me&&!me.must&&h==="login"){go();return}
+if(PUB.concat(["dashboard","owner","chat"]).indexOf(h)<0)h="notfound";
+document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id===h)});
+if(h!=="chat")leaveRoom();
+if(h==="chat")chatList();
+if(h==="dashboard")renderDash();
+if(h==="owner")ownerTab(curTab);
+if(h==="register"&&me&&me.u.email_confirmed_at)restoreReg();
+if(h==="reset"&&me&&me.must)say("sm","Demi keamanan, ganti password awal sebelum melanjutkan.");
+renderNav();window.scrollTo(0,0)}
+function renderNav(){$("navAuth").innerHTML=me?'<a href="#'+(me.role==="owner"?"owner":"dashboard")+'">Dashboard</a><a href="#home" id="nlo">Logout</a>':'<a href="#login">Login</a><a href="#register">Daftar</a>';
+if($("nlo"))$("nlo").onclick=function(e){e.preventDefault();logout()}}
+async function logout(){if(me)log("logout");await sb.auth.signOut();me=null;location.hash="#home";route()}
+addEventListener("hashchange",route);
+
+/* ---------- daftar & verifikasi ---------- */
+document.querySelectorAll(".tg").forEach(function(b){b.onclick=function(){var i=$(b.dataset.t);i.type=i.type==="password"?"text":"password"}});
+function check(){var u=$("ru").value.trim(),m=$("re").value.trim();
+if(!/^[A-Za-z0-9_.]{3,20}$/.test(u))return "Username 3-20 karakter: huruf, angka, titik, garis bawah.";
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m))return "Format email tidak valid.";
+if($("rp").value.length<6)return "Password minimal 6 karakter.";
+if($("rp").value!==$("rc").value)return "Konfirmasi password tidak sama."}
+function redirectUrl(){return location.origin+location.pathname}
+function setVerified(){$("vb").textContent="✓ EMAIL TERVERIFIKASI";$("vb").disabled=true;$("rb").disabled=false;$("rs").hidden=true;
+$("rp").value="";$("rc").value="";$("rp").disabled=true;$("rc").disabled=true;$("rp").placeholder="sudah tersimpan";$("rc").placeholder="sudah tersimpan";
+say("rm","✓ EMAIL BERHASIL DIVERIFIKASI! Tekan DAFTAR untuk lanjut.","ok")}
+function restoreReg(){var d={};try{d=JSON.parse(sessionStorage.getItem("reg")||"{}")}catch(e){}
+$("ru").value=d.u||(me&&me.name)||"";$("re").value=d.e||(me&&me.u.email)||"";
+if(me&&me.u.email_confirmed_at)setVerified()}
+$("vb").onclick=async function(){
+var r=check();if(r)return say("rm",r,"err");
+var b=this;b.disabled=true;say("rm","Mengirim email verifikasi…");
+try{
+var a=await sb.rpc("username_available",{u:$("ru").value.trim()});
+if(a.error)throw a.error;
+if(!a.data){b.disabled=false;return say("rm","Username sudah dipakai.","err")}
+var s=await sb.auth.signUp({email:$("re").value.trim(),password:$("rp").value,options:{data:{username:$("ru").value.trim()},emailRedirectTo:redirectUrl()}});
+if(s.error)throw s.error;
+if(s.data.session){await sb.auth.signOut();b.disabled=false;return say("rm","Konfirmasi email belum diwajibkan di Supabase. Aktifkan Confirm email di Authentication > Sign In / Providers > Email.","err")}
+if(s.data.user&&s.data.user.identities&&s.data.user.identities.length===0){b.disabled=false;return say("rm","Email sudah terdaftar. Silakan login.","err")}
+try{sessionStorage.setItem("reg",JSON.stringify({u:$("ru").value.trim(),e:$("re").value.trim()}))}catch(e){}
+$("rs").hidden=false;b.disabled=false;
+say("rm","Email verifikasi dikirim ke "+$("re").value.trim()+". Buka Gmail, lalu tekan tautan dari KALL TOOLS.","ok")
+}catch(e){b.disabled=false;say("rm",errMsg(e),"err")}};
+$("rs").onclick=async function(){
+var m=$("re").value.trim();if(!m)return say("rm","Isi email dulu.","err");
+var r=await sb.auth.resend({type:"signup",email:m,options:{emailRedirectTo:redirectUrl()}});
+say("rm",r.error?errMsg(r.error):"Email verifikasi dikirim ulang.",r.error?"err":"ok")};
+$("fReg").onsubmit=async function(e){e.preventDefault();
+try{await loadMe();
+if(!me||!me.u.email_confirmed_at)return say("rm","Server belum mengonfirmasi email ini.","err");
+log("register_complete");try{sessionStorage.removeItem("reg")}catch(x){}go()}catch(x){say("rm",errMsg(x),"err")}};
+$("gr").onclick=$("gl").onclick=async function(){
+var r=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:redirectUrl()}});
+if(r.error)say(this.id==="gr"?"rm":"lm",errMsg(r.error),"err")};
+
+/* ---------- login / lupa / reset ---------- */
+$("fLogin").onsubmit=async function(e){e.preventDefault();
+var m=$("lu").value.trim(),p=$("lp").value;
+if(!m||!p)return say("lm","Isi email dan password.","err");
+say("lm","Memeriksa…");
+try{var r=await sb.auth.signInWithPassword({email:m,password:p});
+if(r.error)throw r.error;
+await loadMe();log("login");$("lp").value="";say("lm","");go()}
+catch(x){say("lm",errMsg(x),"err")}};
+$("fp").onclick=async function(e){e.preventDefault();
+var m=$("lu").value.trim();if(!m)return say("lm","Isi email dulu, lalu tekan Lupa password.","err");
+var r=await sb.auth.resetPasswordForEmail(m,{redirectTo:redirectUrl()});
+say("lm",r.error?errMsg(r.error):"Jika email terdaftar, tautan reset password sudah dikirim.",r.error?"err":"ok")};
+$("fReset").onsubmit=async function(e){e.preventDefault();
+var p=$("np").value;if(p.length<8)return say("sm","Password baru minimal 8 karakter.","err");
+var r=await sb.auth.updateUser({password:p});
+if(r.error)return say("sm",errMsg(r.error),"err");
+try{var q=await sb.rpc("password_changed");if(q.error)throw q.error;await sb.auth.refreshSession();$("np").value="";await loadMe();go()}catch(x){say("sm",errMsg(x),"err")}};
+
+/* ---------- user dashboard ---------- */
+async function renderDash(){
+$("dName").textContent="HALO, "+(me.name||"")+"!";
+$("dMail").textContent=me.u.email;$("dJoin").textContent=new Date(me.u.created_at).toLocaleDateString("id-ID");
+var r=await sb.from("activity_logs").select("action,created_at").eq("actor_id",me.u.id).order("created_at",{ascending:false}).limit(8);
+$("hist").innerHTML=r.data&&r.data.length?r.data.map(function(x){return "<div>"+esc(x.action)+" · "+new Date(x.created_at).toLocaleString("id-ID")+"</div>"}).join(""):"Belum ada aktivitas."}
+$("pwb").onclick=async function(){var p=$("pw").value;if(p.length<8)return say("dm","Password minimal 8 karakter.","err");
+var r=await sb.auth.updateUser({password:p});say("dm",r.error?errMsg(r.error):"Password diperbarui.",r.error?"err":"ok");if(!r.error){$("pw").value="";log("password_changed")}};
+$("thm").onclick=function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dark?"light":"dark"};
+$("lo").onclick=logout;
+
+/* ---------- developer dashboard (OWNER) ---------- */
+var TABS=[["ov","Overview"],["us","Pengguna"],["ws","Pengaturan Website"],["lg","Log Aktivitas"]];
+function drawTabs(){$("tabs").innerHTML=TABS.map(function(t){return '<button class="btn'+(t[0]===curTab?"":" alt")+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join("")}
+$("tabs").onclick=function(e){var t=e.target.dataset.tab;if(t){curTab=t;ownerTab(t)}};
+async function cnt(tbl,f){var q=sb.from(tbl).select("*",{count:"exact",head:true});if(f)q=q.eq(f[0],f[1]);var r=await q;return r.error?"?":r.count}
+async function ownerTab(t){drawTabs();var b=$("oBody");b.textContent="Memuat…";
+try{
+if(t==="ov"){var v=await Promise.all([cnt("profiles"),cnt("profiles",["status","active"]),cnt("user_roles",["role","admin"]),cnt("communities"),cnt("groups")]);
+b.innerHTML='<div class="grid">'+[["Total pengguna",v[0]],["Pengguna aktif",v[1]],["Total admin",v[2]],["Komunitas",v[3]],["Grup",v[4]]].map(function(x){return '<div class="card"><h3>'+x[1]+'</h3><p>'+x[0]+'</p></div>'}).join("")+'</div><p class="st" style="margin-top:16px">Belum dibangun: Admin/Community/Group Management lanjutan, Statistik grafik, AI Settings, API Settings, Security Settings</p>'}
+if(t==="us"){b.innerHTML='<div class="row"><input id="uq" placeholder="Cari username atau email"><button class="btn" id="ub">CARI</button></div><div id="ul" style="overflow-x:auto;margin-top:12px"></div>';$("ub").onclick=users;users()}
+if(t==="ws"){var r=await sb.from("website_settings").select("*").eq("id",1).maybeSingle();var s=r.data||{};
+b.innerHTML='<form class="card" id="wf"><label for="sn">Nama website</label><input id="sn" value="'+esc(s.site_name)+'"><label for="tg">Tagline</label><input id="tg" value="'+esc(s.tagline)+'"><label for="an">Pengumuman (tampil di Home)</label><input id="an" value="'+esc(s.announcement)+'"><label><input type="checkbox" id="mt" style="width:auto" '+(s.maintenance?"checked":"")+'> Mode maintenance (tersimpan, belum memblokir halaman)</label><div class="msg" id="wm" role="status"></div><button class="btn" type="submit">SIMPAN</button></form>';
+$("wf").onsubmit=async function(e){e.preventDefault();var u=await sb.from("website_settings").update({site_name:$("sn").value.trim()||"KALL TOOLS",tagline:$("tg").value.trim(),announcement:$("an").value.trim()||null,maintenance:$("mt").checked}).eq("id",1);
+say("wm",u.error?errMsg(u.error):"Tersimpan.",u.error?"err":"ok");if(!u.error)log("update_settings")}}
+if(t==="lg"){var l=await sb.from("activity_logs").select("action,detail,created_at,actor_id").order("created_at",{ascending:false}).limit(30);
+b.innerHTML='<div class="card">'+(l.data&&l.data.length?l.data.map(function(x){return "<div>"+esc(x.action)+" · "+new Date(x.created_at).toLocaleString("id-ID")+"</div>"}).join(""):"Belum ada log.")+"</div>"}
+}catch(e){b.textContent=errMsg(e)}}
+async function users(){
+var q=($("uq").value||"").replace(/[,()%*]/g,"").trim();
+var qq=sb.from("profiles").select("id,username,email,verified,status,created_at").order("created_at",{ascending:false}).limit(50);
+if(q)qq=qq.or("username.ilike.%"+q+"%,email.ilike.%"+q+"%");
+var r=await qq;if(r.error)return $("ul").textContent=errMsg(r.error);
+var ids=r.data.map(function(x){return x.id}),ro=await sb.from("user_roles").select("user_id,role").in("user_id",ids),m={};
+(ro.data||[]).forEach(function(x){m[x.user_id]=x.role});
+$("ul").innerHTML='<table class="tbl"><tr><th>Username</th><th>Email</th><th>Verif.</th><th>Role</th><th>Status</th><th>Aksi</th></tr>'+r.data.map(function(x){var rl=m[x.id]||"user",own=rl==="owner";
+return "<tr><td>"+esc(x.username)+"</td><td>"+esc(x.email)+"</td><td>"+(x.verified?"✓":"✗")+"</td><td>"+rl+"</td><td>"+x.status+"</td><td>"+(own?"—":'<button class="btn alt sm" data-a="st" data-id="'+x.id+'" data-v="'+(x.status==="active"?"disabled":"active")+'">'+(x.status==="active"?"Nonaktifkan":"Aktifkan")+'</button> <button class="btn alt sm" data-a="rl" data-id="'+x.id+'" data-v="'+(rl==="admin"?"user":"admin")+'">'+(rl==="admin"?"Jadikan User":"Jadikan Admin")+"</button>")+"</td></tr>"}).join("")+"</table>"}
+$("oBody").onclick=async function(e){var d=e.target.dataset;if(!d.a)return;
+var r=d.a==="st"?await sb.rpc("set_user_status",{uid:d.id,s:d.v}):await sb.rpc("set_user_role",{uid:d.id,r:d.v});
+if(r.error)alert_(errMsg(r.error));else users()};
+function alert_(t){var b=$("ul");if(b)b.insertAdjacentHTML("afterbegin",'<div class="msg err">'+esc(t)+"</div>")}
+
+/* ---------- community chat ---------- */
+var CATS=["General Chat","Gaming","Minecraft","Roblox","Free Fire","Mobile Legends","Pendidikan","Teknologi","Anime","Hiburan"];
+var names={},seen={},chan=null,room=null;
+$("ck").innerHTML=CATS.map(function(c){return "<option>"+c+"</option>"}).join("");
+async function chatList(){
+$("cList").hidden=false;$("cRoom").hidden=true;leaveRoom();
+var c=await sb.from("communities").select("id,name,category,description").order("created_at",{ascending:true}).limit(60);
+var m=await sb.from("community_members").select("community_id").eq("user_id",me.u.id);
+if(c.error)return $("cGrid").textContent=errMsg(c.error);
+var mine={};(m.data||[]).forEach(function(x){mine[x.community_id]=1});
+$("cGrid").innerHTML=c.data.length?c.data.map(function(x){return '<div class="card"><h3>'+esc(x.name)+'</h3><span class="st">'+esc(x.category)+'</span><p>'+esc(x.description||"")+'</p><button class="btn sm" data-a="'+(mine[x.id]?"open":"join")+'" data-id="'+x.id+'" data-n="'+esc(x.name)+'">'+(mine[x.id]?"MASUK":"GABUNG")+'</button></div>'}).join(""):"Belum ada komunitas."}
+function leaveRoom(){if(chan){sb.removeChannel(chan);chan=null}room=null}
+async function openRoom(id,n){
+leaveRoom();room=id;seen={};$("cList").hidden=true;$("cRoom").hidden=false;$("cTitle").textContent=n;$("msgs").innerHTML="";say("cm","");
+var r=await sb.from("messages").select("id,sender_id,body,created_at").eq("community_id",id).order("created_at",{ascending:false}).limit(50);
+if(r.error)return say("cm",errMsg(r.error),"err");
+var list=r.data.reverse();
+var ids=[];list.forEach(function(x){if(!names[x.sender_id]&&ids.indexOf(x.sender_id)<0)ids.push(x.sender_id)});
+if(ids.length){var nm=await sb.rpc("names_for",{ids:ids});(nm.data||[]).forEach(function(x){names[x.id]=x.username})}
+list.forEach(addMsg);
+chan=sb.channel("room-"+id).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"community_id=eq."+id},async function(p){
+var x=p.new;if(!names[x.sender_id]){var nm=await sb.rpc("names_for",{ids:[x.sender_id]});(nm.data||[]).forEach(function(y){names[y.id]=y.username})}addMsg(x)}).subscribe()}
+function addMsg(x){if(seen[x.id])return;seen[x.id]=1;var own=me&&x.sender_id===me.u.id,b=$("msgs");
+b.insertAdjacentHTML("beforeend",'<div style="margin:6px 0;text-align:'+(own?"right":"left")+'"><b>'+esc(own?"Kamu":(names[x.sender_id]||"Anggota"))+'</b> <small>'+new Date(x.created_at).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+'</small><div class="bubble" style="margin:2px 0;transform:none">'+esc(x.body)+'</div></div>');b.scrollTop=b.scrollHeight}
+$("cGrid").onclick=async function(e){var d=e.target.dataset;if(!d.a)return;
+if(d.a==="join"){var r=await sb.from("community_members").insert({community_id:d.id,user_id:me.u.id});if(r.error)return say("cn2",errMsg(r.error),"err");log("join_community",{id:d.id})}
+openRoom(d.id,d.n)};
+$("cNew").onsubmit=async function(e){e.preventDefault();var n=$("cn").value.trim();
+if(n.length<3||n.length>50)return say("cn2","Nama komunitas 3-50 karakter.","err");
+var r=await sb.from("communities").insert({name:n,category:$("ck").value,owner_id:me.u.id});
+if(r.error)return say("cn2",errMsg(r.error),"err");
+$("cn").value="";say("cn2","Komunitas dibuat.","ok");log("create_community",{name:n});chatList()};
+$("cBack").onclick=chatList;
+$("cSend").onsubmit=async function(e){e.preventDefault();var t=$("mi").value.trim();if(!t||!room)return;
+var r=await sb.from("messages").insert({community_id:room,sender_id:me.u.id,body:t.slice(0,1000)}).select("id,sender_id,body,created_at").single();
+if(r.error)return say("cm",errMsg(r.error),"err");$("mi").value="";say("cm","");names[me.u.id]=me.name;addMsg(r.data)};
+
+/* ---------- boot ---------- */
+async function loadAnn(){try{var r=await sb.from("website_settings").select("announcement").eq("id",1).maybeSingle();
+if(r.data&&r.data.announcement){$("ann").hidden=false;$("ann").textContent="📢 "+r.data.announcement}}catch(e){}}
+async function boot(){
+if(!sb){document.body.insertAdjacentHTML("afterbegin",'<div class="msg err" style="padding:8px">Library Supabase gagal dimuat. Periksa koneksi internet.</div>');route();return}
+try{await sb.auth.getSession();await loadMe()}catch(e){}
+sb.auth.onAuthStateChange(function(ev){if(ev==="SIGNED_OUT"){me=null;renderNav()}});
+if(isRecovery&&me){location.hash="#reset";say("sm","Buat password baru untuk akunmu.")}
+else if(isErr){location.hash="#register";say("rm","Tautan tidak valid atau sudah kedaluwarsa. Kirim ulang email verifikasi.","err");$("rs").hidden=false;restoreReg()}
+else if(isSignup&&me){location.hash="#register";restoreReg()}
+else if(isOAuth&&me){go()}
+loadAnn();route()}
+boot();
+</script>
+</body>
+</html>
